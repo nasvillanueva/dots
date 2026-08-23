@@ -10,3 +10,23 @@ git:
   branchLogCmd: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium --oneline {{branchName}} --"
   pull:
     mode: "rebase"
+customCommands:
+  # Normal source/text file changes
+  - key: R
+    context: commitFiles
+    description: "Revert file changes"
+    command: >
+      git diff
+      {{.SelectedCommit.Sha}}^ {{.SelectedCommit.Sha}}
+      -- {{.SelectedCommitFile.Name}}
+      | git apply --reverse
+
+  # Rename / binary / more complicated changes
+  - key: <a-r>
+    context: commitFiles
+    description: "Revert file changes (advanced)"
+    command: >
+      git diff --binary -M
+      {{.SelectedCommit.Sha}}^ {{.SelectedCommit.Sha}}
+      -- {{.SelectedCommitFile.Name}}
+      | git apply --reverse
