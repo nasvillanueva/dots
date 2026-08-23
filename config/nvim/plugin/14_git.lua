@@ -1,6 +1,7 @@
 local setup_deferred = _G.nxs.deferred_packadd({
   _G.nxs.gh("lewis6991/gitsigns.nvim"),
   _G.nxs.gh("ruifm/gitlinker.nvim"),
+  _G.nxs.gh("CoreyKaylor/diffbandit.nvim"),
 })
 
 setup_deferred(function()
@@ -66,4 +67,7 @@ setup_deferred(function()
 
   -- ==================================================================== gitlinker
   require("gitlinker").setup()
+
+  -- ==================================================================== diffbandit
+  require("diffbandit").setup()
 end)
