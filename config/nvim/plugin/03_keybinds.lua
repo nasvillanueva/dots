@@ -160,8 +160,6 @@ _G.nxs.keybind_set(
   "Copy Relative For Public Directory"
 )
 
-_G.nxs.keybind_set("n", "Z", "zz", "Center this line")
-
 _G.nxs.keybind_set({ "x", "o" }, "v", function()
   if vim.treesitter.get_parser(nil, nil, { error = false }) then
     require("vim.treesitter._select").select_parent(vim.v.count1)
