@@ -14,13 +14,13 @@ vim.pack.add({
   _G.nxs.gh("nvim-lualine/lualine.nvim"),
   _G.nxs.gh("folke/which-key.nvim"),
   _G.nxs.gh("stevearc/oil.nvim"),
+  _G.nxs.gh("f-person/auto-dark-mode.nvim"),
 })
 
 -- ==================================================================== colorscheme
-vim.opt.background = "light"
-
 require("rose-pine").setup({
-  variant = "dawn",
+  variant = "auto",
+  dark_variant = "main",
   dim_inactive_windows = true,
   extend_background_behind_borders = false,
   highlight_groups = {
@@ -43,7 +43,22 @@ require("rose-pine").setup({
     AvanteToBeDeletedWOStrikethrough = { fg = "rose", strikethrough = true },
   },
 })
+
+local function is_dark_mode()
+  local obj = vim
+    .system({ "defaults", "read", "-g", "AppleInterfaceStyle" }, { text = true })
+    :wait()
+  return obj.stdout:match("Dark") ~= nil
+end
+
+if is_dark_mode() then
+  vim.opt.background = "dark"
+else
+  vim.opt.background = "light"
+end
+
 vim.cmd("colorscheme rose-pine")
+require("auto-dark-mode").setup()
 
 -- ==================================================================== lsp progress
 local lspProgress = require("lsp-progress")
