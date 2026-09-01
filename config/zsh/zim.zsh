@@ -29,6 +29,8 @@ fi
 
 zstyle ':fzf-tab:*' use-fzf-default-opts yes
 
+ZSH_AUTOSUGGEST_STRATEGY=(completion history)
+
 # LSPs like expert-lsp seems to fail to load if fzf is installed
 # and since it's not possible to conditionally load a zmodule in zimrc
 # this prevents loading the whole zimfw when the shell is not interactive
