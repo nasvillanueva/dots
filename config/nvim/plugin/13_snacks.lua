@@ -8,6 +8,7 @@ require("snacks").setup({
       enabled = false,
     },
   },
+  gh = { enabled = true },
   lazygit = { enabled = true },
   notifier = { enabled = true },
   notify = { enabled = true },
@@ -139,6 +140,18 @@ end, "Picker: Git Status", { remap = true })
 _G.nxs.keybind_set("", "<leader>gS", function()
   Snacks.picker.git_stash()
 end, "Picker: Git Stash", { remap = true })
+_G.nxs.keybind_set("n", "<leader>gi", function()
+  Snacks.picker.gh_issue()
+end, "Picker: GH Open Issues", { remap = true })
+_G.nxs.keybind_set("n", "<leader>gI", function()
+  Snacks.picker.gh_issue({ state = "all" })
+end, "Picker: GH All Issues", { remap = true })
+_G.nxs.keybind_set("n", "<leader>gp", function()
+  Snacks.picker.gh_pr()
+end, "Picker: GH Open PRs", { remap = true })
+_G.nxs.keybind_set("n", "<leader>gP", function()
+  Snacks.picker.gh_pr({ state = "all" })
+end, "Picker: GH All PRs", { remap = true })
 -- Grep
 _G.nxs.keybind_set("", "<leader>sb", function()
   Snacks.picker.lines()
