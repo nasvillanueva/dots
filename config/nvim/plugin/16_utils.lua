@@ -10,45 +10,45 @@ setup_deferred(function()
   -- ==================================================================== emacs-binding
   local readline = require("readline")
   _G.nxs.keybind_set(
-    "!",
+    { "!", "c" },
     "<M-f>",
     readline.forward_word,
     "Readline: Forward Word"
   )
   _G.nxs.keybind_set(
-    "!",
+    { "!", "c" },
     "<M-b>",
     readline.backward_word,
     "Readline: Backward Word"
   )
   _G.nxs.keybind_set(
-    "!",
+    { "!", "c" },
     "<C-a>",
     readline.beginning_of_line,
     "Readline: Beginning of Line"
   )
   _G.nxs.keybind_set(
-    "!",
+    { "!", "c" },
     "<C-e>",
     readline.end_of_line,
     "Readline: End of Line"
   )
-  _G.nxs.keybind_set("!", "<M-d>", readline.kill_word, "Readline: Kill Word")
+  _G.nxs.keybind_set({ "!", "c" }, "<M-d>", readline.kill_word, "Readline: Kill Word")
   _G.nxs.keybind_set(
-    "!",
+    { "!", "c" },
     "<M-BS>",
     readline.backward_kill_word,
     "Readline: Backward Kill Word"
   )
   _G.nxs.keybind_set(
-    "!",
+    { "!", "c" },
     "<C-w>",
     readline.unix_word_rubout,
     "Readline: Unix Word Rubout"
   )
-  _G.nxs.keybind_set("!", "<C-k>", readline.kill_line, "Readline: Kill Line")
+  _G.nxs.keybind_set({ "!", "c" }, "<C-k>", readline.kill_line, "Readline: Kill Line")
   _G.nxs.keybind_set(
-    "!",
+    { "!", "c" },
     "<C-u>",
     readline.backward_kill_line,
     "Readline: Backward Kill Line"
