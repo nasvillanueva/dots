@@ -1,6 +1,6 @@
 local setup_deferred = _G.nxs.deferred_packadd({
   _G.nxs.gh("sudo-tee/opencode.nvim"),
-  _G.nxs.gh("noisesfromspace/touchup.nvim"),
+  _G.nxs.gh("MeanderingProgrammer/render-markdown.nvim"),
 })
 
 setup_deferred(function()
@@ -10,7 +10,8 @@ setup_deferred(function()
   })
 
   -- ==================================================================== render-markdown
-  require("touchup").setup({
-    file_types = { "markdown", "opencode_output" },
+  require("render-markdown").setup({
+    anti_conceal = { enabled = false },
+    file_types = { "opencode_output" },
   })
 end)
