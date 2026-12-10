@@ -14,6 +14,15 @@ vim.cmd("filetype plugin indent on")
 vim.cmd("syntax enable")
 
 -- ==================================================================== ui
+-- UI2 message behavior: cap expanded messages at half the screen, let <CR>
+-- open the pager after a collapsed message, and keep transient messages visible
+-- for four seconds. Append to preserve Neovim's other messagesopt defaults.
+vim.opt.messagesopt:append({
+  "maxheight:50",
+  "pager:<CR>",
+  "timeout:4000",
+})
+
 vim.opt.breakindent = true -- Indent wrapped lines to match line start
 vim.opt.breakindentopt = "list:-1" -- Add padding for lists (if 'wrap' is set)
 vim.opt.colorcolumn = "+1" -- Draw column on the right of maximum width

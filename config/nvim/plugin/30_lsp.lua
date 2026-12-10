@@ -84,7 +84,6 @@ setup_deferred(function()
       "vtsls",
       "vue_ls",
     },
-    automatic_installation = true,
   })
 
   -- ==================================================================== lspconfig
@@ -262,7 +261,7 @@ setup_deferred(function()
   vim.opt.formatexpr = "v:lua.require'conform'.formatexpr()"
 
   _G.nxs.keybind_set("", "<leader>=", function()
-    require("conform").format({ async = true, lsp_fallback = true }, function()
+    require("conform").format({ async = true, lsp_format = "fallback" }, function()
       vim.cmd("w!")
     end)
   end, "Code: Format Buffer")
