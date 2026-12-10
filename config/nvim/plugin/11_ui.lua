@@ -166,39 +166,9 @@ require("oil").setup({
 _G.nxs.keybind_set("n", "<leader>e", "<CMD>Oil<CR>", "File Explorer")
 
 local setup_deferred = _G.nxs.deferred_packadd({
-  _G.nxs.gh("catgoose/nvim-colorizer.lua"),
-  _G.nxs.gh("folke/trouble.nvim"),
   _G.nxs.gh("folke/todo-comments.nvim"),
 })
 
 setup_deferred(function()
-  -- ==================================================================== colorizer
-  require("colorizer").setup({
-    -- Don't auto enable by filetype
-    filetypes = {},
-    options = {
-      parsers = {
-        css = true,
-        css_fn = true,
-        names = {
-          enabled = false,
-        },
-        hex = {
-          enabled = true,
-          rgb = true,
-          rrggbb = true,
-        },
-        tailwind = {
-          enabled = true,
-          lsp = true,
-        },
-      },
-      display = {
-        mode = "virtualtext",
-        virtualtext = {
-          position = "after",
-        },
-      },
-    },
-  })
+  -- NOOP
 end)
