@@ -1,3 +1,3 @@
 return {
-  filetypes = { "vue", "html", "css", "scss" },
+  filetypes = { "vue", "html", "css", "scss", "elixir", "eelixir", "heex" },
 }
