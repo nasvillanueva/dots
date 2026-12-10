@@ -12,6 +12,6 @@ setup_deferred(function()
   -- ==================================================================== render-markdown
   require("render-markdown").setup({
     anti_conceal = { enabled = false },
-    file_types = { "opencode_output" },
+    file_types = { "opencode_output", "markdown" },
   })
 end)
