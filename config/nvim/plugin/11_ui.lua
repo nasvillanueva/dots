@@ -7,8 +7,8 @@ end, "Open undotree")
 
 vim.pack.add({
   {
-    src = _G.nxs.gh("rose-pine/neovim"),
-    name = "rose-pine",
+    src = _G.nxs.gh("evergardentheme/nvim"),
+    name = "evergarden",
   },
   _G.nxs.gh("linrongbin16/lsp-progress.nvim"),
   _G.nxs.gh("nvim-lualine/lualine.nvim"),
@@ -18,47 +18,40 @@ vim.pack.add({
 })
 
 -- ==================================================================== colorscheme
-require("rose-pine").setup({
-  variant = "auto",
-  dark_variant = "main",
-  dim_inactive_windows = true,
-  extend_background_behind_borders = false,
-  highlight_groups = {
-    AvanteTitle = { fg = "base", bg = "iris", bold = true },
-    AvanteReversedTitle = { fg = "iris" },
+local function set_evergarden_variant(variant, background)
+  vim.opt.background = background
+  require("evergarden").setup({
+    theme = {
+      variant = variant,
+      accent = "green",
+    },
+    editor = {
+      transparent_background = false,
+    },
+  })
+  vim.cmd.colorscheme("evergarden")
+end
 
-    AvanteSubtitle = { fg = "base", bg = "foam", bold = true },
-    AvanteReversedSubtitle = { fg = "foam" },
-
-    AvanteThirdTitle = { fg = "base", bg = "gold", bold = true },
-    AvanteReversedThirdTitle = { fg = "gold" },
-
-    AvantePromptInputBorder = { fg = "pine", bg = "none" },
-
-    AvanteHint = { fg = "subtle", italic = true },
-
-    AvanteConflictAncestor = { bg = "overlay" },
-    AvanteConflictAncestorLabel = { fg = "subtle" },
-
-    AvanteToBeDeletedWOStrikethrough = { fg = "rose", strikethrough = true },
-  },
-})
-
-local function is_dark_mode()
-  local obj = vim
+local function get_macos_background()
+  local result = vim
     .system({ "defaults", "read", "-g", "AppleInterfaceStyle" }, { text = true })
     :wait()
-  return obj.stdout:match("Dark") ~= nil
+  return (result.stdout or ""):match("Dark") and "dark" or "light"
 end
 
-if is_dark_mode() then
-  vim.opt.background = "dark"
-else
-  vim.opt.background = "light"
-end
+local initial_background = get_macos_background() or vim.o.background
+local initial_variant = initial_background == "dark" and "winter" or "spring"
+set_evergarden_variant(initial_variant, "dark")
 
-vim.cmd("colorscheme rose-pine")
-require("auto-dark-mode").setup()
+require("auto-dark-mode").setup({
+  fallback = initial_background,
+  set_dark_mode = function()
+    set_evergarden_variant("winter", "dark")
+  end,
+  set_light_mode = function()
+    set_evergarden_variant("spring", "dark")
+  end,
+})
 
 -- ==================================================================== lsp progress
 local lspProgress = require("lsp-progress")
