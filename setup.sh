@@ -8,7 +8,7 @@ files=(
   config/ghostty
   config/zsh
   curlrc
-  gitconfig_global
+  gitignore_global
   gitconfig
   hushlogin
   skhdrc
