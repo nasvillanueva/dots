@@ -10,7 +10,7 @@ _G.nxs.new_autocmd(
 )
 
 _G.nxs.new_autocmd("TextYankPost", "*", function()
-  vim.hl.on_yank()
+  vim.hl.hl_op()
 end, "Highlight copied text")
 
 -- https://github.com/neovim/neovim/issues/16339
