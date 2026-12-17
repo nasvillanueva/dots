@@ -287,13 +287,13 @@ _G.nxs.new_autocmd("LspAttach", "*", function(args)
   if client:supports_method("textDocument/documentSymbols") then
     _G.nxs.keybind_set("n", "gO", function()
       Snacks.picker.lsp_symbols()
-    end, "Picker: LSP Symbols")
+    end, "Picker: LSP Symbols", { buffer = args.buf })
   end
 
   if client:supports_method("workspace/symbol") then
     _G.nxs.keybind_set("n", "go", function()
       Snacks.picker.lsp_workspace_symbols()
-    end, "Picker: LSP Workspace Symbols")
+    end, "Picker: LSP Workspace Symbols", { buffer = args.buf })
   end
 
   if client:supports_method("textDocument/declaration") then
@@ -304,12 +304,12 @@ _G.nxs.new_autocmd("LspAttach", "*", function(args)
   if client:supports_method("textDocument/implementation") then
     _G.nxs.keybind_set("n", "gri", function()
       Snacks.picker.lsp_implementations()
-    end, "LSP: Goto Implementation")
+    end, "LSP: Goto Implementation", { buffer = args.buf })
   end
   if client:supports_method("textDocument/typeDefinition") then
     _G.nxs.keybind_set("n", "grt", function()
       Snacks.picker.lsp_type_definitions()
-    end, "LSP: Goto Type Definition")
+    end, "LSP: Goto Type Definition", { buffer = args.buf })
   end
 
   if client:supports_method("textDocument/definition") then
@@ -341,14 +341,6 @@ _G.nxs.new_autocmd("LspAttach", "*", function(args)
   end
 
   if client:supports_method("textDocument/codeAction") then
-    _G.nxs.keybind_set(
-      { "n", "v" },
-      "gra",
-      vim.lsp.buf.code_action,
-      "LSP: Code Actions",
-      { buffer = args.buf }
-    )
-
     _G.nxs.keybind_set("n", "grA", function()
       vim.lsp.buf.code_action({
         context = { only = { "source" }, diagnostics = {} },

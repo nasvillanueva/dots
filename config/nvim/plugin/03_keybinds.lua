@@ -51,34 +51,6 @@ _G.nxs.keybind_set(
 )
 
 _G.nxs.keybind_set(
-  "n",
-  "<C-Up>",
-  "<cmd>resize +2<cr>",
-  "Increase Window Height"
-)
-_G.nxs.keybind_set(
-  "n",
-  "<C-Down>",
-  "<cmd>resize -2<cr>",
-  "Decrease Window Height"
-)
-_G.nxs.keybind_set(
-  "n",
-  "<C-Left>",
-  "<cmd>vertical resize -2<cr>",
-  "Decrease Window Width"
-)
-_G.nxs.keybind_set(
-  "n",
-  "<C-Right>",
-  "<cmd>vertical resize +2<cr>",
-  "Increase Window Width"
-)
-
-_G.nxs.keybind_set("n", "[b", "<cmd>bprevious<cr>", "Prev buffer")
-_G.nxs.keybind_set("n", "]b", "<cmd>bnext<cr>", "Next buffer")
-
-_G.nxs.keybind_set(
   { "i", "n" },
   "<esc>",
   function()
@@ -97,9 +69,6 @@ _G.nxs.keybind_set("v", ">", ">gv", "Indent Right")
 
 _G.nxs.keybind_set("n", "<leader>xl", "<cmd>lopen<cr>", "Location List")
 _G.nxs.keybind_set("n", "<leader>xq", "<cmd>copen<cr>", "Quickfix List")
-
-_G.nxs.keybind_set("n", "[q", vim.cmd.cprev, "Previous quickfix")
-_G.nxs.keybind_set("n", "]q", vim.cmd.cnext, "Next quickfix")
 
 local open_diagnostic_virtual_line = function()
   vim.diagnostic.config({
@@ -127,8 +96,6 @@ _G.nxs.keybind_set(
   open_diagnostic_virtual_line,
   "View Line Diagnostics"
 )
-_G.nxs.keybind_set("n", "]d", diagnostic_goto(true), "Next Diagnostic")
-_G.nxs.keybind_set("n", "[d", diagnostic_goto(false), "Prev Diagnostic")
 _G.nxs.keybind_set("n", "]e", diagnostic_goto(true, "ERROR"), "Next Error")
 _G.nxs.keybind_set("n", "[e", diagnostic_goto(false, "ERROR"), "Prev Error")
 _G.nxs.keybind_set("n", "]w", diagnostic_goto(true, "WARN"), "Next Warning")
