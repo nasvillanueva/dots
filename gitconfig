@@ -6,12 +6,6 @@
   excludesfile = ~/.gitignore_global
 [push]
   autoSetupRemote = true
-# colors for neofusion
-[color "diff"]
-  new = green
-[color "status"]
-  added = yellow
-  changed = red
 [fetch]
   prune = true
 [mergeTool]
