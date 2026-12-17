@@ -12,6 +12,7 @@ require("snacks").setup({
   lazygit = { enabled = true },
   notifier = { enabled = true },
   notify = { enabled = true },
+  words = { enabled = true },
   picker = {
     enabled = true,
     main = {
