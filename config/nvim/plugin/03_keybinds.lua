@@ -6,6 +6,11 @@ _G.nxs.keybind_set(
   "Alternative Terminal Exit"
 )
 
+_G.nxs.keybind_set("n", "<C-h>", "<C-w>h", "Go to Left Window", { remap = true })
+_G.nxs.keybind_set("n", "<C-j>", "<C-w>j", "Go to Lower Window", { remap = true })
+_G.nxs.keybind_set("n", "<C-k>", "<C-w>k", "Go to Upper Window", { remap = true })
+_G.nxs.keybind_set("n", "<C-l>", "<C-w>l", "Go to Right Window", { remap = true })
+
 _G.nxs.keybind_set("", "<leader>w", ":write <CR>")
 _G.nxs.keybind_set("", "<leader>W", ":wall <CR>")
 _G.nxs.keybind_set("", "<leader>ve", ":edit $MYVIMRC<CR>", "Edit Neovim Config")
