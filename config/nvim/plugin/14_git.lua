@@ -70,4 +70,12 @@ setup_deferred(function()
 
   -- ==================================================================== diffbandit
   require("diffbandit").setup()
+  _G.nxs.keybind_set(
+    "n",
+    "<leader>gd",
+    function()
+      require("diffbandit").git_panel()
+    end,
+    "Git: Review Changes"
+  )
 end)
