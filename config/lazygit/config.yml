@@ -7,7 +7,9 @@ gui:
   showBottomLine: false
   useHunkModeInDiffView: false
 git:
-  branchLogCmd: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium --oneline {{branchName}} --"
+  branchLogs:
+    - customLogCommand: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium --oneline {{branchName}} --"
+    - {}
   pull:
     mode: "rebase"
 customCommands:
@@ -24,3 +26,4 @@ customCommands:
     description: "Revert file changes (advanced)"
     command: >
       git diff --binary -M {{.SelectedCommit.Sha}}^ {{.SelectedCommit.Sha}} -- {{.SelectedCommitFile.Name}} | git apply --reverse
+
