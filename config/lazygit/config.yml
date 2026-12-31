@@ -13,6 +13,11 @@ git:
     - {}
   pull:
     mode: "rebase"
+  diffRenderers:
+    - type: stdinFilter
+      name: diffbandit
+      colorArg: never
+      command: diffbandit pager --{{colorScheme}} --width={{width}} --renderer=cells
 customCommands:
   # Normal source/text file changes
   - key: R
