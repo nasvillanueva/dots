@@ -52,4 +52,18 @@ nxs.gh = function(x)
   return "https://github.com/" .. x
 end
 
+nxs.on_packchanged = function(plugin_name, kinds, callback, desc)
+  local f = function(ev)
+    local name, kind = ev.data.spec.name, ev.data.kind
+    if not (name == plugin_name and vim.tbl_contains(kinds, kind)) then
+      return
+    end
+    if not ev.data.active then
+      vim.cmd.packadd(plugin_name)
+    end
+    callback(ev.data)
+  end
+  nxs.new_autocmd("PackChanged", "*", f, desc)
+end
+
 _G.nxs = nxs
