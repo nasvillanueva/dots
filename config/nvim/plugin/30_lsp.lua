@@ -22,7 +22,7 @@ local setup_deferred = _G.nxs.deferred_packadd({
   },
 
   _G.nxs.gh("rafamadriz/friendly-snippets"),
-  { src = _G.nxs.gh("L3MON4D3/LuaSnip"), version = vim.version.range("2.*") },
+  _G.nxs.gh("L3MON4D3/LuaSnip"),
 
   _G.nxs.gh("folke/lazydev.nvim"),
 
@@ -261,9 +261,12 @@ setup_deferred(function()
   vim.opt.formatexpr = "v:lua.require'conform'.formatexpr()"
 
   _G.nxs.keybind_set("", "<leader>=", function()
-    require("conform").format({ async = true, lsp_format = "fallback" }, function()
-      vim.cmd("w!")
-    end)
+    require("conform").format(
+      { async = true, lsp_format = "fallback" },
+      function()
+        vim.cmd("w!")
+      end
+    )
   end, "Code: Format Buffer")
 
   -- ==================================================================== manual lsp
