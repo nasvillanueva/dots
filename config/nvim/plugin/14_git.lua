@@ -1,3 +1,7 @@
+_G.nxs.on_packchanged("luasnip", { "install", "update" }, function()
+  vim.cmd("DiffBandit native install")
+end, "Luasnip: make install_jsregexp")
+
 local setup_deferred = _G.nxs.deferred_packadd({
   _G.nxs.gh("lewis6991/gitsigns.nvim"),
   _G.nxs.gh("ruifm/gitlinker.nvim"),
@@ -70,12 +74,7 @@ setup_deferred(function()
 
   -- ==================================================================== diffbandit
   require("diffbandit").setup()
-  _G.nxs.keybind_set(
-    "n",
-    "<leader>gd",
-    function()
-      require("diffbandit").git_panel()
-    end,
-    "Git: Review Changes"
-  )
+  _G.nxs.keybind_set("n", "<leader>gd", function()
+    require("diffbandit").git_panel()
+  end, "Git: Review Changes")
 end)

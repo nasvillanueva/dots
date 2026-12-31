@@ -1,15 +1,6 @@
-vim.api.nvim_create_autocmd("PackChanged", {
-  callback = function(ev)
-    local name, kind = ev.data.spec.name, ev.data.kind
-    if name == "luasnip" and (kind == "install" or kind == "update") then
-      if not ev.data.active then
-        vim.cmd.packadd("luasnip")
-      end
-
-      vim.fn.system({ "make", "install_jsregexp", "-C", ev.data.path })
-    end
-  end,
-})
+_G.nxs.on_packchanged("luasnip", { "install", "update" }, function(ev)
+  vim.fn.system({ "make", "install_jsregexp", "-C", ev.data.path })
+end, "Luasnip: make install_jsregexp")
 
 vim.pack.add({
   _G.nxs.gh("neovim/nvim-lspconfig"),
